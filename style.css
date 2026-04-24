@@ -79,7 +79,7 @@ section {
 
 .logo span {
     text-shadow: 0 0 25px var(--main-color);
-   
+
 }
 
 .navbar a {
@@ -105,42 +105,285 @@ section {
 
 /* Header css son */
 /* home start */
-.home{
+.home {
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 15rem;
 }
-.home-content{
+
+.home-content {
     display: flex;
     flex-direction: column;
     align-items: baseline;
     justify-content: center;
     margin-top: 3rem;
 }
-.home-content h1{
+
+.home-content h1 {
     font-size: 6rem;
     font-weight: 700;
     margin-top: 1.5rem;
     line-height: 1.2;
 }
-.home-content h3{
+
+.home-content h3 {
     font-size: 3.5rem;
     margin-bottom: 2rem;
     margin-top: 1rem;
 }
+
 .home-img {
 
-    border-radius: 50%; /* Artık tam bir daire */
-    
+    border-radius: 50%;
+    /* Artık tam bir daire */
+
 }
-.home-img img{
+
+.home-img img {
     width: 30vw;
     position: relative;
     top: 3rem;
     border-radius: 50%;
-    box-shadow:0 0 25px var(--main-color) ;
+    box-shadow: 0 0 25px var(--main-color);
     cursor: pointer;
     transition: 0.4s ease-in-out;
+
+}
+
+.home-img img:hover {
+    box-shadow: 0 0 25px var(--main-color);
+}
+
+.profile-icon {
+    width: 25vw;
+    max-width: 200px;
+    fill: var(--main-color);
+    border-radius: 50%;
+    box-shadow: 0 0 25px var(--main-color), 0 0 50px var(--main-color), 0 0 100px var(--main-color);
+    transition: 0.4s ease;
+}
+
+.profile-icon:hover {
+    transform: scale(1.1);
+}
+
+.home-content p {
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.8;
+    max-width: 1000px;
+}
+
+.social-icons a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    background-color: transparent;
+    border: 2px solid var(--main-color);
+    font-size: 2.5rem;
+    border-radius: 50%;
+    color: var(--main-color);
+    margin: 3rem 1.5rem 3rem 0;
+    transition: 300ms ease-in-out;
+
+}
+
+.social-icons a:hover {
+    color: var(--text-color);
+    transform: scale(1.3) translateY(-5px);
+    box-shadow: 0 0 25px var(--main-color);
+    background-color: var(--main-color);
+}
+
+.btn {
+    display: inline-block;
+    padding: 1rem 2.8rem;
+    background-color: var(--main-color);
+    box-shadow: 0 0 25px var(--main-color);
+    border-radius: 4rem;
+    font-size: 1.6rem;
+    color: black;
+    border: 2px solid transparent;
+    letter-spacing: 0.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 300ms ease-in-out;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 50px var(--main-color);
+
+}
+
+.btn-group {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.text-animation {
+    font-size: 34px;
+    font-weight: 600;
+    min-width: 280px;
+}
+
+.text-animation span {
+    position: relative;
+    color: var(--main-color);
+}
+
+/* Yazı değişimi */
+.text-animation span::before {
+    content: "Bilgisayar Mühendisliği Öğrencisiyim";
+    animation: words 20s infinite;
+}
+
+/* Cursor */
+.text-animation span::after {
+    content: "";
+    position: absolute;
+    right: -8px;
+    top: 0;
+    height: 100%;
+    width: calc(100% + 8px);
+    background-color: var(--bg-color);
+    border-left: 3px solid var(--main-color);
+
+    animation: typing 20s steps(30) infinite,
+               cursor 0.6s infinite;
+}
+@keyframes cursor {
+    50% {
+        border-color: transparent;
+    }
+}
+
+@keyframes words {
+    0%, 33% {
+        content: "Bilgisayar Mühendisliği Öğrencisiyim";
+    }
+    34%, 66% {
+        content: "AWS Bulut Uygulayıcısıyım";
+    }
+    67%, 100% {
+        content: "Docker Meraklısıyım";
+    }
+}
+
+@keyframes typing {
+    0%, 10%, 30%, 50%, 70%, 90% {
+        width: 0;
+    }
+    20%, 40%, 60%, 80%, 100% {
+        width: 100%;
+    }
 }
 /* home end */
+/* education start */
+.heading{
+    font-size: 7rem;
+    text-align: center;
+    margin: 5rem auto;
+}
+.education{
+    background-color: var(--second-bg-color);
+    padding: 100px 15px;
+}
+.timeline-items{
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    flex-wrap: wrap;
+    position: relative;
+}
+.timeline-items::before {
+    content: "";
+    position: absolute;
+    width: 5px;
+    height: 100%;
+    background-color: var(--main-color);
+    left: 50%;
+    top: 150px;
+    
+}
+.timeline-item{
+  margin-bottom: 40px;
+  width: 100%;
+  position: relative;  
+}
+
+.timeline-item:last-child{
+    margin-bottom: 0;
+}
+.timeline-item:nth-child(odd){
+    
+    padding-right: calc(50% + 30px)
+
+}
+.timeline-item:nth-child(even){
+   
+     padding-left: calc(50% + 30px);
+    
+}
+.timeline-dot{
+    height: 21px;
+    width: 21px;
+    background-color: var(--main-color);
+    box-shadow: 0 0 25px var(--main-color), 0 0 50px var(--main-color); 
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius:50%;
+    top: 10px;
+
+}
+.timeline-date{
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--text-color);
+    margin: 6px 0 15px;
+}
+.timeline-content{
+    background-color: var(--bg-color);
+    padding: 30px 50px;
+    border-radius: 4rem;
+    box-shadow: 0 0 10px var(--main-color);
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+}
+.timeline-content:hover{
+    box-shadow: 0 0 25px var(--main-color);
+    transform: scale(1.05);
+}
+.timeline-content h3{
+    font-size: 20px;
+    color: var(--text-color);
+    margin: 0 0 10px;
+    font-weight: 500;
+}
+.timeline-content p{
+    font-size: 16px;
+    color: var(--text-color);
+    line-height: 22px;
+    font-weight: 300;
+}
+
+::-webkit-scrollbar{
+    width: 15px;
+}
+::-webkit-scrollbar-thumb{
+    background-color: var(--main-color);
+    border-radius: 4rem;
+}
+::-webkit-scrollbar-track{
+    background-color: var(--bg-color);
+    width: 50px;
+}
+
+
+
+/* education and */
